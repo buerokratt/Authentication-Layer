@@ -21,10 +21,6 @@ const initialState: AuthenticationState = {
   userLogin: '',
 };
 
-export const loginUser = createAsyncThunk('auth/loginUser', async (args: { login: string; pass: string }) =>
-  AuthenticationService.login(args.login, args.pass),
-);
-
 export const loginWithTaraJwt = createAsyncThunk('auth/loginWithTaraJwt', async (arg, thunkApi) => {
   await AuthenticationService.loginWithTaraJwt();
   thunkApi.dispatch(getUserinfo());
@@ -67,15 +63,6 @@ export const authenticationSlice = createSlice({
     builder.addCase(verifyAuthentication.rejected, (state) => {
       state.isAuthenticated = false;
       window.sessionStorage.removeItem(SESSION_STORAGE_JWT_VERIFY);
-    });
-    builder.addCase(loginUser.rejected, (state) => {
-      state.isAuthenticated = false;
-      state.authenticationFailed = true;
-      state.authenticationResponseTime = new Date().toISOString();
-    });
-    builder.addCase(loginUser.fulfilled, (state) => {
-      window.location.href = window._env_.BACKOFFICE_URL;
-      state.authenticationFailed = false;
     });
     builder.addCase(loginWithTaraJwt.rejected, (state) => {
       state.isAuthenticated = false;

@@ -3,7 +3,6 @@
     "unauthorized": "Unauthorized",
     "loggedIn": "You are logged in",
     "loginWithTara": "enter via TARA",
-    "loginWithPassword": "log in",
     "goLoginPage": "go to login page"
   },
   "toast": {

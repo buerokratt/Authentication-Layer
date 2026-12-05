@@ -16,7 +16,6 @@ declare global {
       MONITORING_URL: string;
       BACKOFFICE_URL: string;
       AUTHORITY_NAME: string;
-      PASSWORD_AUTH_ENABLED: boolean;
       INSTITUTION_FORWARDING_ENABLED: boolean;
     };
   }

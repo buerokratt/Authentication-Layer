@@ -6,7 +6,6 @@ import styled from "styled-components";
 import { RootState } from "../store";
 import { ROLES } from "../utils/constants";
 import AuthenticationCallback from "../views/authentication-callback";
-import PasswordLogin from "../views/password-login";
 import TaraLogin from "../views/tara-login";
 import PrivateRoute from "./private-route";
 import LandingPage from "./landing-page";
@@ -23,14 +22,7 @@ const Routes = (): JSX.Element => {
 
   const publicRouteComponents = [
     { component: TaraLogin, route: "/log-in" },
-  ]
-
-  if (window._env_.PASSWORD_AUTH_ENABLED) {
-    publicRouteComponents.push({
-      component: PasswordLogin,
-      route: "/dev-auth",
-    });
-  }
+  ];
 
   const privateRouteComponents = [
     {
